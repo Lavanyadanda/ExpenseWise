@@ -1,7 +1,7 @@
 # ExpenseWise – Personal Finance Management System
 
 ExpenseWise is a full-stack personal finance management application that helps users track their income and expenses, manage monthly budgets, monitor savings, and understand their spending habits through interactive dashboards and analytics.
-
+A full-stack personal finance management application built with React, Flask, and SQLite. Track expenses, income, budgets, and financial analytics.
 ## Features
 
 ### Authentication
