@@ -174,3 +174,24 @@ npm test -- --run
 ---
 
 *ExpenseWise – Track your money. Understand your spending. Manage your future.*
+
+
+## 📸 Project Screenshots
+
+### Dashboard
+![ExpenseWise Dashboard](screenshots/dashboard.png)
+
+### Transactions
+![ExpenseWise Transactions](screenshots/Transactions.png)
+
+### Income
+![ExpenseWise Income](screenshots/analytics-1.png)
+
+### Budgets
+![ExpenseWise Budgets](screenshots/budgets.png)
+
+### Analytics
+![ExpenseWise Analytics](screenshots/analytics-2.png)
+
+### Settings
+![ExpenseWise Settings](screenshots/settings.png)
