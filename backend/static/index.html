@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expense Tracker</title>
+<style>
+  body { font-family: sans-serif; max-width: 600px; margin: 30px auto; padding: 0 12px; }
+  input, button { padding: 8px; margin: 4px 0; }
+  table { width: 100%; border-collapse: collapse; }
+  td, th { border-bottom: 1px solid #ccc; padding: 8px; text-align: left; }
+</style>
+</head>
+<body>
+<h1>Expense Tracker</h1>
+
+<h2>Add an expense</h2>
+<input id="amount" type="number" placeholder="Amount">
+<input id="category" placeholder="Category">
+<input id="date" type="date">
+<button onclick="addExpense()">Add</button>
+<p id="message"></p>
+
+<h2>Monthly total</h2>
+<input id="month" type="month" onchange="showTotal()">
+<p id="total"></p>
+
+<h2>Expenses</h2>
+<input id="filter" placeholder="Filter by category" oninput="loadExpenses()">
+<table>
+  <thead><tr><th>Date</th><th>Category</th><th>Amount</th><th></th></tr></thead>
+  <tbody id="rows"></tbody>
+</table>
+
+<script>
+// Each function below calls your API using fetch()
+const $ = (id) => document.getElementById(id);
+
+async function loadExpenses() {
+  const category = $("filter").value;
+  const url = category ? "/expenses?category=" + encodeURIComponent(category) : "/expenses";
+  const expenses = await (await fetch(url)).json();   // GET
+  $("rows").replaceChildren();
+  for (const e of expenses) {
+    const row = $("rows").insertRow();
+    for (const value of [e.date, e.category, "₹" + e.amount]) {
+      row.insertCell().textContent = value;
+    }
+    const button = document.createElement("button");
+    button.textContent = "Delete";
+    button.onclick = () => deleteExpense(e.id);
+    row.insertCell().append(button);
+  }
+}
+
+async function addExpense() {
+  const response = await fetch("/expenses", {          // POST
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      amount: Number($("amount").value),
+      category: $("category").value,
+      date: $("date").value,
+    }),
+  });
+  const data = await response.json();
+  $("message").textContent = response.ok ? "Saved" : data.error;
+  loadExpenses();
+  showTotal();
+}
+
+async function deleteExpense(id) {
+  await fetch("/expenses/" + id, { method: "DELETE" }); // DELETE
+  loadExpenses();
+  showTotal();
+}
+
+async function showTotal() {
+  const month = $("month").value;
+  if (!month) return;
+  const data = await (await fetch("/expenses/total?month=" + month)).json();
+  $("total").textContent = "Total: ₹" + data.total;
+}
+
+loadExpenses();
+</script>
+</body>
+</html>

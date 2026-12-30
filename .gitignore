@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+
+# Local database
+# All backend databases and backups
+backend/*.db
+backend/*.sqlite
+backend/*.sqlite3
+
+# macOS
+.DS_Store
+
+# Node
+node_modules/
+frontend/dist/
+# Backup files and folders
+**/backup/
+**/backups/
+**/*backup*
+**/*.bak
+**/*.old
+**/*.orig
+**/*~
+
+
+# Environment variables
+.env
+.env.*
+!.env.example
+# Local files
+.DS_Store
