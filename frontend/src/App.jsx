@@ -68,33 +68,6 @@ function getCurrentMonth() {
 
   const [incomeRefreshKey, setIncomeRefreshKey] = useState(0);
 
-  // const [profile, setProfile] = useState(() => {
-  //   const defaultProfile = {
-  //     name: "Lavanya",
-  //     email: "",
-  //     phone: "",
-  //     occupation: "Personal Account",
-  //   };
-
-  //   try {
-  //     const saved = JSON.parse(
-  //       localStorage.getItem("expenseWiseProfile")
-  //     );
-
-  //     if (!saved) return defaultProfile;
-
-  //     return {
-  //       ...defaultProfile,
-  //       ...saved,
-  //       occupation:
-  //         saved.occupation || saved.accountType || "Personal Account",
-  //     };
-  //   } catch {
-  //     return defaultProfile;
-  //   }
-  // });
-
-
 
   // Active sidebar section
 
@@ -121,8 +94,8 @@ function getCurrentMonth() {
       return {
         ...defaultProfile,
         ...saved,
-        name: user?.name || saved.name || "",
-        email: user?.email || saved.email || "",
+        name: saved.name || user?.name || "",
+        email: saved.email || user?.email || "",
         occupation:
           saved.occupation || saved.accountType || "Personal Account",
       };
@@ -231,8 +204,8 @@ function handleNavigation(section) {
 >
   ☰
 </button>
-      <div className="auth-session-bar">
-  <span>Welcome, {user?.name}</span>
+<div className="auth-session-bar">
+  <span>Welcome, {profile.name || user?.name || "User"}</span>
 
   <button onClick={onLogout}>
     Logout
